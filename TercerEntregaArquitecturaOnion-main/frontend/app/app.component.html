@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>🎉 Sistema de Festivos</h1>
+
+  <div class="card">
+    <h3>Validar Fecha Festiva</h3>
+    <input [(ngModel)]="fecha" placeholder="2024-12-25">
+    <button (click)="validarFecha()" [disabled]="loadingValidacion || !fecha">
+      {{ loadingValidacion ? 'Validando...' : 'Validar' }}
+    </button>
+    <button (click)="limpiarValidacion()">Limpiar</button>
+    
+    <div *ngIf="resultadoValidacion" class="resultado">
+      {{ resultadoValidacion }}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Festivos del Año</h3>
+    <input type="number" [(ngModel)]="anio" placeholder="2024">
+    <button (click)="listarFestivos()" [disabled]="loadingListado">
+      {{ loadingListado ? 'Cargando...' : 'Listar Festivos' }}
+    </button>
+    <button (click)="limpiarListado()">Limpiar</button>
+
+    <div *ngIf="festivos.length > 0" class="tabla">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Fecha</th>
+            <th>Día de la Semana</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let festivo of festivos">
+            <td>{{ festivo.nombre }}</td>
+            <td>{{ festivo.fecha }}</td>
+            <td>{{ festivo.diaSemana }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="festivos.length === 0 && !loadingListado" class="sin-datos">
+      No hay festivos para mostrar
+    </div>
+  </div>
+</div>
